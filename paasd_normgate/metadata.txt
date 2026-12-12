@@ -1,0 +1,13 @@
+[general]
+name=PAASD NormGate
+qgisMinimumVersion=3.28
+description=Norm gate municipal com lastro normativo: mede APP por curso d'água conforme a lei local, com artigo citado, evidência e status VERIFICADO/PARCIAL/LACUNA. Motor determinístico local, sem limite de tarefas.
+version=0.2.2
+author=Max Lino Machado — PAASD 4.0
+email=
+tags=licenciamento,zoneamento,APP,norm gate,PAASD
+homepage=
+tracker=
+repository=
+experimental=True
+deprecated=False
