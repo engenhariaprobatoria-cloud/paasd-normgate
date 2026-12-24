@@ -1,13 +1,18 @@
 [general]
 name=PAASD NormGate
 qgisMinimumVersion=3.28
-description=Norm gate municipal com lastro normativo: mede APP por curso d'água conforme a lei local, com artigo citado, evidência e status VERIFICADO/PARCIAL/LACUNA. Motor determinístico local, sem limite de tarefas.
-version=0.2.2
-author=Max Lino Machado — PAASD 4.0
-email=
-tags=licenciamento,zoneamento,APP,norm gate,PAASD
-homepage=
-tracker=
-repository=
+qgisMaximumVersion=3.99
+description=Norm gate municipal com lastro normativo: mede APP por curso d'água conforme a lei local, com artigo citado, evidência e status VERIFICADO/PARCIAL/LACUNA.
+about=O PAASD NormGate carrega um pacote normativo (normpack) — a legislação municipal estruturada por artigo, com regras executáveis e a evidência legal colada em cada regra — e executa as verificações sobre as camadas do projeto, devolvendo um relatório em que cada resultado cita o artigo que o fundamenta. Motor determinístico local, sem limite de tarefas: norma como dado, medição como manifesto reproduzível e status com lastro (VERIFICADO, PARCIAL ou LACUNA — nunca um padrão silencioso). Pacotes incluídos: Santo Antônio do Amparo/MG v1.0.0 (LC nº 2.007/2021, Decretos nº 2.134/2025 e 2.135/2025) e Perdões/MG v0.2.0 (Leis nº 2.295/2003 e 2.296/2003, faixa de expansão do lago da UHE Funil), com seleção de município na tela; em Santo Antônio do Amparo, APP por curso d'água, áreas públicas, equipamentos e declividade; em Perdões, pacote estruturado com lacunas declaradas na tela até o mapeamento das camadas e o gabarito de campo. Validado contra caso real de loteamento: APP medida com desvio de 0,03%% contra gabarito independente e teste de declividade reproduzido exatamente.
+version=0.2.6
+author=Max Lino Machado
+email=engenhariaprobatoria@gmail.com
+homepage=https://github.com/engenhariaprobatoria-cloud/paasd-normgate
+repository=https://github.com/engenhariaprobatoria-cloud/paasd-normgate
+tracker=https://github.com/engenhariaprobatoria-cloud/paasd-normgate/issues
+icon=icon.png
+category=Vector
+tags=licenciamento,zoneamento,APP,norm gate,PAASD,environmental licensing
 experimental=True
 deprecated=False
+changelog=0.2.6 - Segundo município: normpack de Perdões/MG incluído, seleção de município no motor e na tela; 0.2.5 - Escape completo de percentual no metadata; 0.2.3 - Pacote para o repositorio oficial (LICENSE no ZIP, metadados completos).

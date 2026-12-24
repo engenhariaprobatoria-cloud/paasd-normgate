@@ -1,0 +1,480 @@
+{
+ "crs": "EPSG:31983",
+ "fontes": [
+  {
+   "id": "LEI2295",
+   "nome": "Lei nº 2.295/2003 — cria a Área de Expansão Urbana junto ao lago da UHE Funil (texto integral não obtido; o Anexo 01 da Lei 2.296/2003 delimita a área e as faixas de permissão de uso, folhas 01/02 e 02/02, UTM Córrego Alegre, vértices 01–08)"
+  },
+  {
+   "id": "LEI2296",
+   "nome": "Lei nº 2.296/2003 — LPUOS da Área de Expansão Urbana (parcelamento, uso e ocupação do solo junto ao lago da UHE Funil); texto integral lido em 20/12/2026 na digitalização oficial da Câmara (LegisladorWEB ID=67, PDF 56 págs., OCR conferido visualmente)"
+  },
+  {
+   "id": "LEI2367",
+   "nome": "Lei nº 2.367/2004 — altera a Lei 2.296/2003 (texto não inserido na fonte oficial da Câmara: LACUNA)"
+  },
+  {
+   "id": "PD2578",
+   "nome": "Lei nº 2.578/2009 — Plano Diretor (existência confirmada por remissão nas Leis 2.808/2013 e 2.856/2014; texto integral não obtido)"
+  },
+  {
+   "id": "LEI3026",
+   "nome": "Lei nº 3.026/2017 — altera art. 26, III e art. 43 da Lei 2.296/2003 (lote mínimo 450 m²)"
+  },
+  {
+   "id": "LEI3187",
+   "nome": "Lei nº 3.187/2020 — nova redação dos incisos I a V do art. 31 da Lei 2.296/2003 (condomínio fechado); vigência do teto original de 15 ha (art. 31, IV original) NÃO confirmada — texto integral não relido em 20/12/2026 (base do LegisladorWEB fora do ar)"
+  },
+  {
+   "id": "LEI3189",
+   "nome": "Lei nº 3.189/2020 — faixa não edificável de 5 m ao longo de rodovias no perímetro urbano"
+  },
+  {
+   "id": "LEI3383",
+   "nome": "Lei nº 3.383/2023 — altera art. 56 da Lei 2.296/2003 (lombadas e cercamento de APP)"
+  },
+  {
+   "id": "LEI2808",
+   "nome": "Lei nº 2.808/2013 — cria AEU Sítio Engenho (17,50 ha)"
+  },
+  {
+   "id": "LEI2856",
+   "nome": "Lei nº 2.856/2014 — cria AEU Capão das Flores (4,1147 ha)"
+  },
+  {
+   "id": "LEI3385",
+   "nome": "Lei nº 3.385/2023 — declara AEU Retiro dos Pimentas (5,089 ha; revoga Lei 3.319/2022)"
+  },
+  {
+   "id": "LEI3502",
+   "nome": "Lei nº 3.502/2024 — declara AEU Fazenda Córrego Fundo (6,6972 ha)"
+  },
+  {
+   "id": "LEI3719",
+   "nome": "Lei nº 3.719/2026 — habitação de interesse social (diretrizes; sem critérios mensuráveis de parcelamento)"
+  },
+  {
+   "id": "LEI6766",
+   "nome": "Lei federal nº 6.766/1979 — parcelamento do solo urbano (piso federal, arts. 3º e 4º)"
+  },
+  {
+   "id": "LEI12651",
+   "nome": "Lei federal nº 12.651/2012 — Código Florestal (APP, art. 4º)"
+  },
+  {
+   "id": "DEC48253",
+   "nome": "Decreto estadual nº 48.253/2021 — parcelamento do solo urbano fora de região metropolitana (revogou o Decreto 44.646/2007); Anexo I com diretrizes urbanísticas estaduais aplicáveis só onde o município não dispuser de lei de parcelamento"
+  }
+ ],
+ "gabaritos": {
+  "status": "PENDENTE — nenhum caso de Perdões validado contra cálculo manual. Critérios da faixa de Expansão Urbana (art. 24, vias, quadra, declividade, tipos) já têm número+artigo e podem ser medidos; APP mede pelo piso federal declarado (remissão do art. 24, I, 'f'). Semáforo do perímetro urbano comum NÃO emitível até a leitura do Plano Diretor 2.578/2009 e do COEP."
+ },
+ "ibge": "3149903",
+ "municipio": "Perdões/MG",
+ "notas": "Pacote v0.2.0 (20/12/2026): texto integral da Lei 2.296/2003 lido na digitalização oficial da Câmara (LegisladorWEB, ID=67; PDF de 56 páginas em fontes/lei-2296-2003.pdf, OCR em fontes/lei-2296-2003-ocr.txt; números conferidos visualmente contra a imagem). Dois regimes distinguidos no campo 'ambito': (1) faixa_expansao_urbana — Lei 2.296/2003 (LPUOS da Expansão Urbana do Lago do Funil), com subcampo 'tipo_loteamento' (geral, condominio_fechado, convencional, popular, recreio, desmembramento); (2) perimetro_urbano — Plano Diretor 2.578/2009 + COEP + piso federal (Lei 6.766/1979) e diretrizes estaduais supletivas (Decreto 48.253/2021, Anexo I). O texto do Plano Diretor e o da Lei 2.367/2004 seguem NÃO obtidos (base do LegisladorWEB fora do ar em 20/12/2026): regras do perímetro urbano comum permanecem LACUNA/PARCIAL declaradas. A Lei 2.296/2003 NÃO fixa largura municipal de APP: o art. 24, I, 'f' remete às legislações federal, estadual e municipal — aplica-se o Código Florestal (art. 4º) como regra vigente declarada, sem padrão silencioso. Gabarito de Perdões: PENDENTE (nenhum caso medido).",
+ "regras": [
+  {
+   "ambito": "faixa_expansao_urbana",
+   "artigo": "Arts. 1º, 2º e 5º + Anexo 01 (folhas 01/02 e 02/02)",
+   "evidencia": "Art. 5º: 'a área de expansão urbana fica dividida em faixas de zonas de permissão de uso, com localização e limites determinados através de coordenadas UTM no mapa constante do Anexo 01'; parágrafo único: áreas fora do mapa = zona rural, exceto o perímetro urbano (lei própria, COEP e legislação federal). O Anexo 01 delimita a Área de Expansão Urbana (vértices 01–08) e quatro faixas de permissão de uso junto à represa do Funil (escala 1:12.500, UTM Córrego Alegre).",
+   "fonte": "LEI2296",
+   "id": "AMBITO-EXPANSAO",
+   "nota": "Verificação geométrica gleba × polígono do Anexo 01 (camada ainda não vetorizada — LACUNA de camada, não de norma). Tipos por faixa (Anexo 01, folha 02/02): condomínio fechado só na faixa de permissão locada na planta (art. 33, parágrafo único); popular só na faixa demarcada (art. 34, parágrafo único); recreio em toda a Área de Expansão Urbana (art. 39, §3º).",
+   "status": "PARCIAL",
+   "tema": "Âmbito: parcelamento só em área de expansão urbana declarada por lei específica",
+   "tipo": "ambito_perimetro"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "artigo": "Art. 24, I, 'f' (remissão) + Código Florestal, art. 4º",
+   "curso_sem_regra": {
+    "nota": "Curso sem largura municipal própria: aplicar a tabela do Código Florestal (art. 4º, I) declarando a base federal — é a regra vigente por remissão do art. 24, I, 'f', não padrão silencioso. Nascente: 50 m (art. 4º, II).",
+    "status": "PARCIAL"
+   },
+   "evidencia": "Art. 24, I, 'f': não será permitido parcelamento em 'áreas de preservação permanente ao longo dos rios ou de qualquer curso d'água, desde o seu nível mais alto, conforme legislações federal, estadual e municipal'. A Lei 2.296/2003 não fixa largura municipal própria: a largura vigente é a do Código Florestal, art. 4º, I (30–500 m conforme a largura do curso) e II (nascentes e olhos d'água perenes: raio de 50 m). Art. 25, §7º: APP não computa como área verde; art. 25, §5º: áreas não parceláveis e faixas de servidão não são aceitas no cálculo das áreas transferidas.",
+   "faixa_indefinida": {
+    "cursos": [],
+    "max_m": null,
+    "min_m": null,
+    "nota": "Nenhuma faixa municipal indefinida confirmada.",
+    "status": "LACUNA"
+   },
+   "fonte": "LEI2296",
+   "id": "APP-CURSO",
+   "larguras_m": {},
+   "tema": "APP de curso d'água",
+   "tipo": "buffer_por_curso",
+   "nota": "Status PARCIAL: norma municipal lida e sem largura própria; medição pela tabela federal declarada. Se lei municipal posterior fixar largura maior, prevalece a maior."
+  },
+  {
+   "ambito": "condominio_fechado",
+   "artigo": "Art. 31, I, b (redação da Lei 3.187/2020)",
+   "evidencia": "'no mínimo 20% (vinte por cento) para áreas verdes' da área total do condomínio fechado, 'sem prejuízo do artigo 24 desta lei'.",
+   "fonte": "LEI3187",
+   "id": "COND-VERDES-20",
+   "minimo_pct": 20.0,
+   "tema": "Condomínio fechado: áreas verdes mínimas",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "condominio_fechado",
+   "artigo": "Art. 31, I, c (redação da Lei 3.187/2020)",
+   "evidencia": "'5% (cinco por cento) para áreas institucionais' da área total do condomínio fechado.",
+   "fonte": "LEI3187",
+   "id": "COND-INSTITUCIONAL-5",
+   "minimo_pct": 5.0,
+   "tema": "Condomínio fechado: áreas institucionais mínimas",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "condominio_fechado",
+   "artigo": "Art. 31, I, a (redação da Lei 3.187/2020)",
+   "evidencia": "'Até 20% (vinte por cento) para as vias de circulação de veículos' da área total do condomínio fechado — é teto, não mínimo.",
+   "fonte": "LEI3187",
+   "id": "COND-VIAS-MAX-20",
+   "maximo_pct": 20.0,
+   "nota": "Tipo proposto 'percentual_maximo': o core v0.2.2 só verifica percentual mínimo (verificar_percentual lê minimo_pct). Não registrar como percentual_minimo — inverteria o sentido da norma.",
+   "tema": "Condomínio fechado: vias de circulação (teto)",
+   "tipo": "percentual_maximo"
+  },
+  {
+   "ambito": "condominio_fechado",
+   "artigo": "Art. 31, III, IV e V (redação da Lei 3.187/2020)",
+   "evidencia": "Condomínio fechado admitido em toda a Área de Expansão Urbana; destinado exclusivamente a Residencial Unifamiliar, máximo de 2 pavimentos; núcleo comercial só em perímetro único e externo ao condomínio (art. 33, parágrafo único, I).",
+   "fonte": "LEI3187",
+   "id": "COND-PAVIMENTOS-2",
+   "max_pavimentos": 2,
+   "nota": "Tipo proposto 'limite_pavimentos' (descritivo; sem verificador geométrico no core v0.2.2).",
+   "tema": "Condomínio fechado: uso e gabarito",
+   "tipo": "limite_pavimentos"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "area_minima_m2": 450.0,
+   "artigo": "Art. 26, III (redação da Lei 3.026/2017)",
+   "evidencia": "'Possuírem área mínima de 450,00m2 (quatrocentos e cinquenta metros quadrados), excetuados os casos previstos nos artigos 66 a 75 desta Lei.'",
+   "fonte": "LEI3026",
+   "frente_minima_m": null,
+   "id": "LOTE-MINIMO-450",
+   "nota": "Texto original do art. 26, III: 500,00 m²; redação vigente 450,00 m² (Lei 3.026/2017). O art. 26 NÃO fixa frente mínima geral: frentes mínimas são por tipo/categoria (regra FRENTE-MINIMA-CATEGORIAS). Exceções dos arts. 65–75 lidas: dimensões por categoria de uso (arts. 65–74), não regime geral de HIS.",
+   "tema": "Lote mínimo (loteamento)",
+   "tipo": "area_minima_lote"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "area_minima_m2": 450.0,
+   "artigo": "Art. 43 (redação da Lei 3.026/2017)",
+   "evidencia": "'Os lotes resultantes do desmembramento deverão apresentar área mínima de 450,00m2 (quatrocentos e cinqüenta metros quadrados).'",
+   "fonte": "LEI3026",
+   "frente_minima_m": null,
+   "id": "DESMEMBRAMENTO-MIN-450",
+   "nota": "Tipo proposto 'area_minima_lote'.",
+   "tema": "Lote mínimo resultante de desmembramento",
+   "tipo": "area_minima_lote"
+  },
+  {
+   "ambito": "perimetro_urbano",
+   "artigo": "Art. 1º",
+   "evidencia": "'limite mínimo de cinco metros de cada lado de reserva de faixa não edificável ao longo das faixas de domínio público das rodovias que passam pelo perímetro urbano municipal' (Lei 6.766/79, art. 4º, III, redação da Lei 13.913/2019).",
+   "fonte": "LEI3189",
+   "id": "FAIXA-RODOVIA-5M",
+   "largura_m": 5.0,
+   "nota": "Âmbito declarado na lei: rodovias no perímetro urbano. Para glebas de expansão urbana fora do perímetro, a faixa federal de 15 m (art. 4º, III) é o piso até confirmação municipal — registrar como PARCIAL nesses casos. Tipo proposto 'buffer_faixa_dominio' (buffer sobre faixa de domínio, não sobre curso d'água).",
+   "tema": "Faixa não edificável ao longo de rodovias",
+   "tipo": "buffer_faixa_dominio"
+  },
+  {
+   "altura_minima_m": 2.0,
+   "ambito": "faixa_expansao_urbana",
+   "artigo": "Art. 56, §4º, II (acrescido pela Lei 3.383/2023)",
+   "evidencia": "'construir e manter muros ou alambrados, com altura mínima de 2,00m (dois metros), com base fixa de concreto, para proteção das áreas de preservação permanente e reservas florestais legais indicadas pelo Município... até que sejam finalizadas as obras de infraestrutura do loteamento'.",
+   "fonte": "LEI3383",
+   "id": "APP-CERCAMENTO-2M",
+   "nota": "Obrigação mensurável (altura), verificável em campo/projeto, não por geometria de gleba. Tipo proposto 'obrigacao_altura_minima'. O §4º, I também obriga o loteador a edificar as lombadas indicadas (§1º, I) — sem critério geométrico.",
+   "tema": "Cercamento de APP e reservas florestais pelo loteador",
+   "tipo": "obrigacao_altura_minima"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "artigo": "Art. 24, I, 'c'; art. 33, I; art. 56, I (piso federal: Lei 6.766/79, art. 3º, parágrafo único, III)",
+   "evidencia": "Art. 24, I, 'c': vedado parcelamento em terrenos 'com declividade superior a 45% (quarenta e cinco por cento), salvo se atendidas as exigências específicas das autoridades competentes'. Art. 33, I (convencional): 'Os lotes poderão ter declividade de até 30% (trinta por cento)'. Art. 56, I: o levantamento planialtimétrico deve delimitar as áreas com declividade acima de 30%. Piso federal: ≥30% vedado salvo exigências específicas (Lei 6.766/79, art. 3º, p.ú., III); Decreto 48.253/2021, Anexo I, I.3.2: lote com declividade média >30% exige laudo geológico-geotécnico com ART.",
+   "faixas": [
+    [
+     0,
+     30
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     45,
+     null
+    ]
+   ],
+   "fonte": "LEI2296",
+   "id": "DECLIVIDADE-GLEBA",
+   "nota": "Leitura conjunta: 0–30% lote comum; 30–45% parcelamento admitido só com exigências específicas (laudo geotécnico com ART) e lote convencional vedado nessa faixa (art. 33, I); >45% vedado salvo exigências específicas das autoridades competentes. Declividade medida sobre MDT/levantamento planialtimétrico da gleba (curvas de metro em metro, art. 56, I).",
+   "status": "DEFINIDO",
+   "tema": "Declividade máxima para parcelamento",
+   "tipo": "faixas_declividade"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "artigo": "Art. 65, §2º, II, 'a'; art. 66; art. 72, II–III; art. 74 (margem: Código Florestal, art. 4º, III)",
+   "evidencia": "A LPUOS não fixa largura de APP da margem do lago; fixa distâncias mínimas de implantação medidas da cota máxima da represa (cota 808, demarcada pelo Consórcio AHF Perdões): R2-02 (habitações agrupadas verticalmente) ≥600,00 m; conjuntos residenciais ≥900,00 m; S2 e S3 ≥800,00 m; clubes de campo e esportivos-sociais a 100,00 m da cota máxima (art. 74). A faixa de APP do entorno do reservatório artificial de geração de energia é a definida no licenciamento da UHE Funil (Código Florestal, art. 4º, III) — largura não obtida.",
+   "fonte": "LEI2295",
+   "id": "APP-LAGO-FUNIL",
+   "nota": "Duas camadas distintas: (1) distâncias municipais por categoria (medidas da cota 808) — definidas; (2) largura da APP de margem do licenciamento da UHE Funil — LACUNA até obter a faixa do licenciamento. Não confundir distância de categoria com APP.",
+   "status": "LACUNA",
+   "tema": "Faixa de proteção das margens do lago da UHE Funil",
+   "tipo": "lacuna"
+  },
+  {
+   "ambito": "municipal_geral",
+   "artigo": "não localizado (texto integral não obtido)",
+   "evidencia": "O Plano Diretor (Lei 2.578/2009, de 06/01/2009) é citado como vigente pelas Leis 2.808/2013 e 2.856/2014 ('deverá obedecer as disposição das Leis Municipais 2.296/03... e 2.578/09'), mas seu texto não foi localizado na consulta oficial da Câmara (a sequência de leis ordinárias de 2009 salta de 2577 para 2579).",
+   "fonte": "PD2578",
+   "id": "PD-DIRETRIZES",
+   "nota": "Divergência de fonte registrada: Leis.org lista a Lei 2.578/2009; o LegisladorWEB não a devolve por número nem por mês. Obter o texto no Diário Oficial AMM ou na Prefeitura antes de extrair diretrizes mensuráveis.",
+   "status": "LACUNA",
+   "tema": "Diretrizes gerais de parcelamento do Plano Diretor",
+   "tipo": "lacuna"
+  },
+  {
+   "ambito": "municipal_geral",
+   "artigo": "Arts. 4º, VIII; 5º, II–III; 7º; 11",
+   "evidencia": "A Lei 3.719/2026 fixa diretrizes de HIS (produção de lotes urbanizados para menor renda; observância das normas de parcelamento, uso e ocupação do solo) e remete a regulamentação ao Executivo (art. 11) — não define percentuais, lote mínimo nem faixas próprios.",
+   "fonte": "LEI3719",
+   "id": "HIS-3719",
+   "nota": "Critérios mensuráveis de HIS em Perdões dependem da regulamentação da Lei 3.719/2026 (pendente). Os arts. 65–74 da Lei 2.296/2003 foram lidos em 20/12/2026: tratam de categorias de uso (R, C, S, E, clubes) e conjuntos residenciais — o tipo Popular (art. 34) é o regime de lote mínimo reduzido vigente na Expansão Urbana. Piso federal HIS: Lei 6.766/79, art. 4º, II.",
+   "status": "LACUNA",
+   "tema": "Habitação de interesse social (Lei 3.719/2026)",
+   "tipo": "lacuna"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 25, §§5º, 7º, 8º, 9º e 11",
+   "evidencia": "§7º: APP não computa como área verde. §5º: não aceitas no cálculo das áreas transferidas as áreas não parceláveis, faixas de servidão de linhas de transmissão e áreas de concessionárias. §8º: gleba com Reserva Florestal Legal averbada fica dispensada do índice de áreas verdes (art. 24, II, 'b'), mantida a área. §9º: áreas transferidas ao Município com frente mínima de 30 m para logradouro público. §11: no registro, as áreas públicas passam ao domínio do Município.",
+   "fonte": "LEI2296",
+   "id": "PUB-CALCULO",
+   "nota": "Regra de cálculo do semáforo: APP fora do numerador de áreas verdes; RL averbada dispensa o índice de verdes (não o de institucionais/vias).",
+   "status": "DEFINIDO",
+   "tema": "Regras de cálculo das áreas públicas transferidas",
+   "tipo": "regra_calculo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, II, 'b'",
+   "evidencia": "'No mínimo 10% (dez por cento) para áreas verdes' da área total loteada (loteamento comum). Localização: art. 24, III — 30% do percentual exigido em um só perímetro com declividade ≤40%; o restante só computa se couber círculo de raio mínimo de 10 m em qualquer ponto, podendo ter declividade >40%.",
+   "fonte": "LEI2296",
+   "id": "PUB-VERDES-10",
+   "minimo_pct": 10.0,
+   "nota": "APP não computa (art. 25, §7º); RL averbada dispensa o índice (art. 25, §8º). Verificação geométrica do círculo de 10 m e do perímetro único: regra PUB-VERDES-LOC.",
+   "status": "DEFINIDO",
+   "tema": "Áreas verdes mínimas (loteamento comum)",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, II, 'c'",
+   "evidencia": "'5% (cinco por cento) para áreas institucionais' da área total loteada. Localização (art. 24, IV): junto a via de circulação, em um só perímetro, com frente mínima de 50% da testada da quadra (desmembramento: frente mínima de 30 m) e declividade máxima de 40%.",
+   "fonte": "LEI2296",
+   "id": "PUB-INSTITUCIONAL-5",
+   "minimo_pct": 5.0,
+   "nota": "Frente de 30 m e declividade ≤40% verificáveis em projeto; o percentual é medido sobre a gleba.",
+   "status": "DEFINIDO",
+   "tema": "Áreas institucionais mínimas (loteamento comum)",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, II, 'a' e §§1º–2º",
+   "evidencia": "'Até 20% (vinte por cento) para as vias de circulação de veículos' — teto. §2º: se as vias não atingirem o índice, a área faltante pode ser adicionada às áreas verdes. §1º: diretrizes municipais ou melhoria de padrão proposta pelo empreendedor podem levar a exceder o índice de vias.",
+   "fonte": "LEI2296",
+   "id": "PUB-VIAS-MAX-20",
+   "maximo_pct": 20.0,
+   "nota": "Teto, não mínimo. Tipo percentual_maximo (core v0.2.2 só verifica mínimo — não inverter).",
+   "status": "DEFINIDO",
+   "tema": "Vias de circulação (teto, loteamento comum)",
+   "tipo": "percentual_maximo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, III e IV",
+   "evidencia": "Áreas verdes: 30% do exigido em um só perímetro, declividade ≤40%; restante computa só com círculo inscrito de raio mínimo de 10 m em qualquer ponto (declividade >40% admitida nesse restante). Institucionais: um só perímetro junto a via, frente ≥50% da testada da quadra (30 m no desmembramento), declividade ≤40%.",
+   "fonte": "LEI2296",
+   "id": "PUB-VERDES-LOC",
+   "nota": "Verificação geométrica (círculo inscrito + declividade média da mancha): fora do core v0.2.2; registrar como verificação de projeto até o verificador existir.",
+   "status": "DEFINIDO",
+   "tema": "Localização e forma das áreas verdes e institucionais",
+   "tipo": "localizacao_area"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, VIII; art. 35 (recreio)",
+   "evidencia": "'O comprimento das quadras... não poderá ser superior a 400,00 m (quatrocentos metros) e serão divididas, obrigatoriamente, a cada 200 m por vias de circulação de pedestres, com largura igual ou superior a 10% (dez por cento) do comprimento da passagem, observado o mínimo de 6,00 m'. Núcleo Residencial de Recreio: quadra até 600 m, dividida a cada 300 m ou menos (art. 35).",
+   "fonte": "LEI2296",
+   "id": "QUADRA-MAX-400",
+   "max_quadra_m": 400.0,
+   "nota": "Verificação sobre o desenho (testadas entre vias transversais); recreio usa 600/300 m (regra REC-QUADRA-600).",
+   "status": "DEFINIDO",
+   "tema": "Comprimento máximo de quadra e vias de pedestres",
+   "tipo": "quadra_maxima"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 24, VII",
+   "evidencia": "'Nenhum lote poderá distar mais de 500,00 m (quinhentos metros) de uma via principal, medida esta distância ao longo do eixo da via que lhe dá acesso.'",
+   "fonte": "LEI2296",
+   "id": "LOTE-DIST-VIA-500",
+   "max_distancia_m": 500.0,
+   "nota": "Distância ao longo do eixo da via de acesso, não em linha reta.",
+   "status": "DEFINIDO",
+   "tema": "Distância máxima do lote à via principal",
+   "tipo": "distancia_maxima"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 40, §1º, I–III (o art. 24, VI remete ao 'parágrafo primeiro do artigo 41' — remissão com erro material; a geometria está no art. 40, §1º)",
+   "evidencia": "Via arterial: largura total 25,00 m (2 faixas de 3,50 m/sentido, canteiro 5,00 m, passeios 3,00 m), declividade 1–8%, 60 km/h. Via coletora: 17–19 m (faixas 3,00 m, canteiro 2,00 m recomendável, passeios 2,50 m), declividade 1–15%, 40 km/h. Via local: 10,00 m (pista 7,00 m, passeios 1,50 m), declividade 1–30%, 40 km/h.",
+   "fonte": "LEI2296",
+   "id": "VIAS-GEOMETRIA",
+   "nota": "Larguras mínimas por hierarquia; classificação das vias fixada nas diretrizes municipais (art. 40, §2º).",
+   "status": "DEFINIDO",
+   "tema": "Geometria mínima das vias por hierarquia",
+   "tipo": "vias_geometria"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 27 + Anexo 02",
+   "evidencia": "Art. 27: o loteador executa, às suas expensas: vias internas e de articulação, demarcação, infraestrutura de água/esgoto/energia, captação de águas pluviais e contenção de encostas/aterros (poços artesianos e ETE admitidos sem rede pública, com parecer técnico). Anexo 02 (infraestrutura mínima I–VII: pluviais; guias, sarjetas e pavimentação; ajardinamento/arborização; coleta e tratamento de esgoto; energia domiciliar; iluminação pública; proteção contra erosão) com dispensas por tipo: convencional dispensa pavimentação (cascalho compactado + meios-fios) e paisagismo das ruas; popular dispensa guias/sarjetas/pavimentação e paisagismo, fossas com permeabilidade comprovada; recreio = popular + arborização e cascalho; condomínio fechado e conjuntos = itens I–VII completos.",
+   "fonte": "LEI2296",
+   "id": "INFRA-ANEXO02",
+   "nota": "Checklist de projeto/obras, sem medição geométrica direta; custo de infraestrutura entra na viabilidade, não no semáforo de área.",
+   "status": "DEFINIDO",
+   "tema": "Infraestrutura mínima obrigatória (Anexo 02)",
+   "tipo": "checklist_infra"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 34, I; art. 35, II; arts. 65–73",
+   "evidencia": "Frente mínima de lote por tipo/categoria: Popular 10,00 m (lote 200,00 m²); Núcleo de Recreio 30,00 m (lote 2.000,00 m²); R2-01 10,00 m (200,00 m²); C1 15,00 m (≥400,00 m²); C2 25,00 m (≥500,00 m²); S1 30,00 m (600,00 m²); S2 40,00 m (1.000,00 m²); S3 60,00 m (5.000,00 m²); E1 30,00 m (600,00 m²); E2 30,00 m (900,00 m²). Lote R1 comum: sem frente mínima expressa na LPUOS (vale a área mínima de 450 m² e as diretrizes do caso).",
+   "fonte": "LEI2296",
+   "id": "FRENTE-MINIMA-CATEGORIAS",
+   "nota": "Tabela descritiva; o verificador de lote mínimo usa área (450 m²) e, quando a categoria for declarada, a frente correspondente.",
+   "status": "DEFINIDO",
+   "tema": "Frente mínima de lote por tipo e categoria de uso",
+   "tipo": "frente_minima_categoria"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "convencional",
+   "artigo": "Art. 32, parágrafo único, I; art. 33",
+   "evidencia": "Núcleo comercial admitido até 5% da área loteada; edificações do núcleo: máximo 3 pavimentos e 11,00 m de altura (subsolos de estacionamento excluídos); supermercado com recuos de frente/fundo ≥15,00 m e laterais ≥6,00 m. Art. 33: lotes com declividade até 30%; projeto completo do Anexo 02 (pluviais só nos pontos baixos); esgoto dispensável com laudo de solo permeável; pavimentação dispensada, meios-fios obrigatórios.",
+   "fonte": "LEI2296",
+   "id": "CONV-NUCLEO-5",
+   "maximo_pct": 5.0,
+   "nota": "Percentual é teto do núcleo comercial, não destinação pública.",
+   "status": "DEFINIDO",
+   "tema": "Loteamento convencional: núcleo comercial e condições",
+   "tipo": "percentual_maximo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "popular",
+   "artigo": "Art. 34",
+   "evidencia": "Pelo menos 70% da área loteada ocupada por lotes de 200,00 m² de área mínima e frente mínima de 10,00 m, uso residencial unifamiliar; tolerada variação da área mínima até 250,00 m²; área construída máxima de 125,00 m² por lote nesses lotes (mesmo em remembramento). Esgoto dispensável com laudo de permeabilidade; pavimentação dispensada, meios-fios obrigatórios. Parágrafo único: só na faixa de permissão de uso do Anexo 01.",
+   "fonte": "LEI2296",
+   "id": "POP-LOTES-70",
+   "minimo_pct": 70.0,
+   "nota": "Percentual mínimo de lotes populares sobre a área loteada; faixa do Anexo 01 é condição de âmbito.",
+   "status": "DEFINIDO",
+   "tema": "Loteamento popular: lotes mínimos e faixa de implantação",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "recreio",
+   "artigo": "Arts. 35–39",
+   "evidencia": "Plano integrado com terreno mínimo de 20 ha em um só perímetro (gleba preexistente menor admitida, art. 39, §2º); lote com frente mínima de 30,00 m e área mínima de 2.000,00 m²; quadra até 600 m dividida a cada 300 m (vias de pedestres ≥10% da passagem, mín. 6 m). Percentuais mínimos (art. 36): vias 20%, áreas verdes 20%, institucionais 10% (falta de vias completa-se em verdes, §2º). Até 50% das áreas verdes podem ser incorporadas ao condomínio como lazer comum; verdes computam só com círculo inscrito de raio mínimo de 20,00 m (art. 37, II). Remembramento para chácaras: 3.000,00 m² mínimos, perímetro ≥10 ha, verdes 20% e institucionais 10% (art. 39).",
+   "fonte": "LEI2296",
+   "id": "REC-PARAMETROS",
+   "nota": "Regime do chacreamento/lazer junto ao lago. Percentuais do art. 36 são mínimos (vias 20% aqui é piso, ao contrário do teto do art. 24, II, 'a').",
+   "status": "DEFINIDO",
+   "tema": "Núcleo Residencial de Recreio: parâmetros completos",
+   "tipo": "parametros_tipo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "desmembramento",
+   "artigo": "Art. 41; art. 24, §3º; art. 43 (Lei 3.026/2017)",
+   "evidencia": "Art. 41: desmembramento transfere ao Município no mínimo 15% da gleba (§4º: aplica-se o art. 24); glebas <3.000,00 m² que não integrem área maior: transferência não se aplica (§1º); glebas até 3.000,00 m² podem converter a transferência em pagamento em espécie pelo valor de mercado (§§2º–3º). Art. 24, §3º: desmembramento obriga verdes (10%) e institucionais (5%), salvo gleba ≤3 ha preexistente comprovada no registro. Lote resultante mínimo: 450,00 m² (art. 43).",
+   "fonte": "LEI2296",
+   "id": "DESM-TRANSFERENCIA-15",
+   "minimo_pct": 15.0,
+   "nota": "Divergência interna registrada: art. 41 (15% de transferência) × art. 24, §3º (10%+5% = 15% em verdes+institucionais) — convergem no total; a composição segue o art. 24, III–IV. Gleba ≤3 ha preexistente: sem destinação, parcelas viram lotes.",
+   "status": "DEFINIDO",
+   "tema": "Desmembramento: transferência mínima e lote resultante",
+   "tipo": "percentual_minimo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "condominio_fechado",
+   "artigo": "Art. 31, IV (texto original de 2003)",
+   "evidencia": "Texto original: 'A área do loteamento destinado a condomínio não seja superior 15 ha (quinze hectares) e que contenha, no mínimo, em seu lado menor um círculo com raio de 150,00 m'. A Lei 3.187/2020 deu nova redação aos incisos I a V do art. 31; não foi confirmado se o teto de 15 ha foi mantido, alterado ou revogado (texto integral da Lei 3.187/2020 não relido em 20/12/2026).",
+   "fonte": "LEI2296",
+   "id": "COND-AREA-15HA",
+   "nota": "LACUNA de vigência: não aplicar nem descartar o teto de 15 ha sem reler a Lei 3.187/2020. Concessão de direito real de uso: vias + 35% das reservas de áreas verdes (art. 31, caput e §2º).",
+   "status": "LACUNA",
+   "tema": "Condomínio fechado: área máxima e círculo mínimo (vigência a confirmar)",
+   "tipo": "lacuna"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Arts. 13 e 15; art. 67 (conjuntos)",
+   "evidencia": "Taxa de ocupação máxima dos lotes: 50% em qualquer faixa (art. 15; subsolos de estacionamento fora do cômputo). Coeficiente de aproveitamento: 1, podendo subir até 3 quando a TO utilizada for inferior à máxima, pela fórmula do art. 13 (lotes ≤1.000 m² e >1.000 m²), com reserva mínima de 50% da área não ocupada para jardim arborizado (§1º). Conjuntos residenciais: CA máximo 1,0 e TO máxima 60% (art. 67).",
+   "fonte": "LEI2296",
+   "id": "OCUPACAO-TO-CA",
+   "nota": "Parâmetros de edificação (projeto), não de desenho de gleba; entram na viabilidade do lote, não no semáforo de áreas públicas.",
+   "status": "DEFINIDO",
+   "tema": "Taxa de ocupação e coeficiente de aproveitamento",
+   "tipo": "parametros_edificacao"
+  },
+  {
+   "ambito": "perimetro_urbano",
+   "artigo": "Lei 6.766/79, arts. 3º e 4º; Decreto 48.253/2021, Anexo I (supletivo)",
+   "evidencia": "Piso federal do perímetro urbano comum (enquanto o Plano Diretor 2.578/2009 e o COEP não forem lidos): lote mínimo 125,00 m² e frente mínima 5,00 m (reduzível em urbanização específica/HIS aprovados); áreas públicas proporcionais à densidade prevista no plano diretor/lei municipal; faixa não edificável de 15 m ao longo de rodovias, ferrovias e dutos (reduzível a 5 m por lei municipal — Perdões fixou 5 m para rodovias, Lei 3.189/2020); declividade ≥30% vedada salvo exigências específicas. Diretrizes estaduais supletivas (Decreto 48.253/2021, Anexo I, só onde não houver lei municipal de parcelamento): áreas públicas ≥35% (institucionais ≥5%, espaços livres ≥10%), quadra máxima 200 m, institucional com frente ≥20 m e declividade média ≤30%, praça de retorno Ø ≥15 m, lote com declividade média >30% só com laudo geotécnico + ART.",
+   "fonte": "LEI6766",
+   "id": "PERIMETRO-URBANO-PISO",
+   "nota": "PARCIAL: Perdões tem lei de parcelamento para a Expansão Urbana (2.296/2003), mas o regime do perímetro urbano comum depende do Plano Diretor e do COEP, não lidos. O Anexo I estadual é referência supletiva declarada, não regra municipal afirmada.",
+   "status": "PARCIAL",
+   "tema": "Perímetro urbano comum: piso federal e referência estadual supletiva",
+   "tipo": "regra_calculo"
+  },
+  {
+   "ambito": "faixa_expansao_urbana",
+   "tipo_loteamento": "geral",
+   "artigo": "Art. 17 + Anexo 04",
+   "evidencia": "Vagas mínimas por uso: habitação multifamiliar 1 dorm. = 1 vaga/2 unidades; 2 dorm. = 1/unidade; >2 dorm. = 2/unidade; comércio local 1/100 m² construídos; comércio diversificado 1/30 m² + pátio de carga/descarga de 50 m² a cada 500 m² + 50% da área de estacionamento; serviço local 1/100 m²; serviço diversificado 1/60 m²; serviços especiais 1/100 m² + pátio; institucional local 1/50 m²; institucional diversificado 1/25 m²; lazer/cultura/usos especiais e saúde: exame específico do órgão de planejamento. Mais de 100 vagas: dispositivos de entrada/saída que minimizem interferência no tráfego (art. 17, §1º).",
+   "fonte": "LEI2296",
+   "id": "ESTACIONAMENTO-ANEXO04",
+   "nota": "Parâmetro de edificação (projeto), não de desenho de gleba.",
+   "status": "DEFINIDO",
+   "tema": "Vagas de estacionamento e carga/descarga (Anexo 04)",
+   "tipo": "parametros_edificacao"
+  }
+ ],
+ "versao": "0.2.0"
+}

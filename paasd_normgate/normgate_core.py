@@ -11,12 +11,35 @@ Princípios (o oposto do agente genérico testado em 12/12/2026):
 import json
 import os
 
-VERSAO = "0.2.2"
+VERSAO = "0.2.6"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
-def carregar_normpack(caminho=None):
-    caminho = caminho or os.path.join(AQUI, "normpack_saa.json")
+# Pacotes normativos incluídos no plugin: município -> arquivo.
+# O motor é o mesmo; muda o pacote (norma como dado).
+NORMPACKS = {
+    "saa": "normpack_saa.json",          # Santo Antônio do Amparo/MG
+    "perdoes": "normpack_perdoes.json",  # Perdões/MG
+}
+
+
+def municipios_disponiveis():
+    """Chaves dos municípios com normpack incluído."""
+    return sorted(NORMPACKS)
+
+
+def carregar_normpack(caminho=None, municipio="saa"):
+    """Carrega um normpack pelo município ('saa' ou 'perdoes').
+
+    Um caminho explícito tem precedência sobre o município.
+    Município desconhecido levanta ValueError (nunca padrão silencioso).
+    """
+    if caminho is None:
+        if municipio not in NORMPACKS:
+            raise ValueError(
+                "municipio sem normpack: %r (disponiveis: %s)"
+                % (municipio, ", ".join(municipios_disponiveis())))
+        caminho = os.path.join(AQUI, NORMPACKS[municipio])
     with open(caminho, encoding="utf-8") as f:
         return json.load(f)
 
@@ -135,7 +158,7 @@ def _mapa_cocursodag(hidro_layer):
     principal como prefixo (868944 = Ribeirão do Amparo). A herança é
     por prefixo mais longo. Sem ela, a APP dentro da gleba — que vem
     dos trechos de cabeceira — cai em LACUNA (diagnóstico 12/12/2026:
-    os trechos nomeados não cruzam a gleba DEC-001).
+    os trechos nomeados não cruzam a gleba do caso real de conferência).
     """
     mapa = {}
     for f in hidro_layer.getFeatures():
@@ -292,9 +315,15 @@ def relatorio_md(manifesto, pack):
         "Total VERIFICADO: **%.2f m²** · PARCIAL: %.2f–%.2f m² (aguarda decisão competente)"
         % (manifesto["total_verificado_m2"], manifesto["parcial_min_m2"], manifesto["parcial_max_m2"]),
         "",
-        "Gabarito de conferência (caso Ecoville DEC-001): 15 m = %.2f m²; 30 m = %.2f m²."
-        % (manifesto["gabarito"].get("app_15m_m2", 0), manifesto["gabarito"].get("app_30m_m2", 0)),
     ]
+    gabarito = manifesto.get("gabarito", {})
+    if "app_15m_m2" in gabarito and "app_30m_m2" in gabarito:
+        linhas.append(
+            "Gabarito de conferência (caso real de loteamento, 6,4629 ha): "
+            "15 m = %.2f m²; 30 m = %.2f m²."
+            % (gabarito["app_15m_m2"], gabarito["app_30m_m2"]))
+    elif gabarito.get("status"):
+        linhas.append("Gabarito de conferência: " + gabarito["status"])
     return "\n".join(linhas)
 
 
@@ -315,6 +344,17 @@ def autoteste():
         ok = (largura == largura_esperada and status == status_esperado)
         falhas += 0 if ok else 1
         print("%-24s largura=%s status=%s %s" % (nome or "(vazio)", largura, status, "OK" if ok else "FALHA"))
+    pack_perdoes = carregar_normpack(municipio="perdoes")
+    largura, status, _ = largura_app(pack_perdoes, "Curso sem largura cadastrada")
+    ok = (largura is None and status == "LACUNA" and len(pack_perdoes["regras"]) == 32)
+    falhas += 0 if ok else 1
+    print("%-24s largura=%s status=%s %s" % ("Perdões (pacote)", largura, status, "OK" if ok else "FALHA"))
+    try:
+        carregar_normpack(municipio="desconhecido")
+        falhas += 1
+        print("município desconhecido     FALHA (não levantou erro)")
+    except ValueError:
+        print("município desconhecido     erro nomeado OK")
     print("autoteste:", "APROVADO" if falhas == 0 else "%d falhas" % falhas)
     return falhas == 0
 
