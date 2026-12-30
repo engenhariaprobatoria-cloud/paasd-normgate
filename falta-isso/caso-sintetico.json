@@ -1,0 +1,30 @@
+{
+  "tipo": "manifesto-sessao-falta-isso",
+  "versao": "demonstracao-sintetica",
+  "sessao": "demonstracao",
+  "caso": {
+    "natureza": "demonstração sintética — nenhum imóvel real",
+    "imovel_real": false,
+    "resultado": false,
+    "situacao": "Pendente (demonstrativo)",
+    "area_A_faixa_ha": "24,60 ha demonstrativos",
+    "rl": "4,10 ha declarados demonstrativos",
+    "app": "LACUNA — APP não medida nesta demonstração",
+    "sobreposicao_anonimizada": {
+      "vizinhos_percentual_A_aproximado": [],
+      "mensagem": "LACUNA — sobreposição não verificada nesta demonstração",
+      "limite": "demonstração sintética, sem vizinhança real"
+    },
+    "documento": "LACUNA — documento oficial não lido",
+    "ficha_sncr": "LACUNA — código SNCR a conferir antes de qualquer envio",
+    "prazo": "LACUNA — ciência não consta",
+    "detector_regime": {
+      "faixa_modulos_fiscais": "Até 4 módulos fiscais (demonstrativo)",
+      "tipo_pendencia": "Ainda não identificado",
+      "documento_oficial_lido": "Não — RAT/notificação é lacuna",
+      "data_ciencia": "Não consta — vencimento exato é lacuna",
+      "regime": "Regime em lacuna"
+    },
+    "carimbo": "demonstração sintética · medição demonstrativa EPSG:31983 · nenhum dado de cliente"
+  }
+}

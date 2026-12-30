@@ -1,0 +1,9 @@
+PASSOU   tipo/versao do manifesto
+PASSOU   RL ausente vira 'não analisada', nunca zero
+PASSOU   APP ausente vira LACUNA
+PASSOU   sobreposição 10 e 24, 8% desconsiderado
+PASSOU   área 2,94 vira 'menos de 3'
+PASSOU   regime sem prova fica em lacuna
+PASSOU   regime com prova (≤4 MF) vira jornada documental
+PASSOU   prazo não funde 60×120
+PASSOU   carimbo traz vintage + 31983

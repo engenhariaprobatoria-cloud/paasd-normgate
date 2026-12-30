@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Segunda porta do Terra Sem Porteira: diagnóstico, documento, conferência item a item, decisão e manifesto. Demonstração anonimizada, offline e sem coleta.">
+<title>Falta isso — Terra Sem Porteira</title>
+<style>
+:root{
+  --bg:#f4f1e8; --surface:#fffdf7; --surface-2:#eef3ea; --ink:#17251b;
+  --muted:#526157; --line:#cbd5c8; --green:#17613a; --green-dark:#0d4428;
+  --amber:#8a5200; --amber-bg:#fff3d6; --red:#9b2c2c; --red-bg:#fdecec;
+  --blue:#174f7a; --blue-bg:#e8f1f8; --focus:#005fcc; --radius:18px;
+  --shadow:0 14px 36px rgba(23,37,27,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue)}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:10;background:#fff;color:#000;padding:.75rem 1rem;border:3px solid var(--focus);border-radius:.5rem}
+.skip:focus{top:1rem}
+.wrap{width:min(920px,calc(100% - 2rem));margin:0 auto;padding:1rem 0 3rem}
+.hero{background:linear-gradient(145deg,#123d27,#1d6840);color:#fff;border-radius:0 0 28px 28px;padding:clamp(1.4rem,5vw,3rem);box-shadow:var(--shadow)}
+.eyebrow{margin:0 0 .4rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:#cde8d5}
+h1{font-size:clamp(2.2rem,8vw,4.4rem);line-height:.98;margin:0;letter-spacing:-.035em}
+.hero p{max-width:44rem;font-size:clamp(1.05rem,2.5vw,1.3rem)}
+.badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.badge{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.35rem .75rem;font-weight:700;background:rgba(255,255,255,.1)}
+main{display:grid;gap:1rem;margin-top:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,3vw,1.6rem);box-shadow:0 4px 18px rgba(23,37,27,.06)}
+h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.15;margin:.1rem 0 .7rem}
+h3{font-size:1.12rem;margin:1.2rem 0 .45rem}
+p{margin:.55rem 0}
+.small,.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.notice{border-left:6px solid var(--amber);background:var(--amber-bg);padding:1rem;border-radius:0 12px 12px 0}
+.notice strong{color:#633b00}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.metric{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.metric b{display:block;font-size:1.55rem;line-height:1.1}
+.metric span{color:var(--muted)}
+ul{padding-left:1.25rem}
+li+li{margin-top:.4rem}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding:0;list-style:none}
+.rules li{margin:0;background:#f7f5ec;border:1px solid #ddd4b8;border-radius:12px;padding:.85rem}
+.rules b{color:#5f4700}
+label{font-weight:750;display:block;margin:.85rem 0 .3rem}
+select,input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #8b9a8e;border-radius:10px;padding:.75rem;min-height:3rem}
+select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.detector-result{margin-top:1rem;border-radius:14px;padding:1rem;border:2px solid var(--line);background:#f8faf7}
+.detector-result[data-state="lacuna"]{background:#f1f1ed;border-color:#777}
+.detector-result[data-state="documental"]{background:var(--amber-bg);border-color:#c58a1c}
+.detector-result[data-state="oficio"]{background:var(--blue-bg);border-color:var(--blue)}
+.detector-result h3{margin-top:0}
+.item{border:2px solid var(--line);border-radius:16px;padding:1rem;margin-top:1rem;background:#fff}
+.item[data-answer="confere"]{border-color:var(--green);background:#f2fbf5}
+.item[data-answer="nao-confere"]{border-color:var(--red);background:#fff7f7}
+.item[data-answer="nao-entendi"]{border-color:#b57900;background:#fffaf0}
+.item-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.tag{display:inline-block;white-space:nowrap;border-radius:999px;padding:.22rem .65rem;font-size:.82rem;font-weight:800;background:var(--surface-2);border:1px solid var(--line)}
+.tag.warn{background:var(--amber-bg);color:#633b00;border-color:#d9a441}
+.tag.gap{background:#ecece8;color:#333}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.85rem 0}
+.fact{background:#f7f8f5;border-radius:10px;padding:.7rem}
+.fact b{display:block}
+.answer-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.9rem}
+button{font:inherit;font-weight:800;border-radius:12px;border:2px solid var(--green-dark);padding:.85rem 1rem;min-height:3.4rem;cursor:pointer;background:#fff;color:var(--green-dark)}
+button:hover{filter:brightness(.97)}
+button[aria-pressed="true"]{background:var(--green-dark);color:#fff}
+button.danger{border-color:var(--red);color:var(--red)}
+button.danger[aria-pressed="true"]{background:var(--red);color:#fff}
+button.help{border-color:#8a5a00;color:#6b4500}
+button.help[aria-pressed="true"]{background:#8a5a00;color:#fff}
+button.primary{background:var(--green);color:#fff}
+button:disabled{opacity:.48;cursor:not-allowed}
+.progress{height:1rem;background:#e3e8e1;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress>div{height:100%;width:0;background:var(--green);transition:width .25s ease}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142018;color:#eef7ef;border-radius:14px;padding:1rem;max-height:28rem;overflow:auto;font-size:.86rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+footer{color:var(--muted);font-size:.92rem;padding:1rem .2rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:700px){
+  .wrap{width:min(100% - 1rem,920px)}
+  .grid,.rules,.decisions{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .answer-group{grid-template-columns:1fr}
+  .item-head{display:block}
+  .tag{margin-top:.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  body{background:#fff}.wrap{width:100%;padding:0}.hero{box-shadow:none;border-radius:0}
+  .card{box-shadow:none;break-inside:avoid}.actions,button{display:none!important}
+  pre{max-height:none;color:#000;background:#fff;border:1px solid #777}
+}
+
+.toggle-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+.toggle-row button{min-height:2.6rem;padding:.5rem .9rem;font-size:.92rem}
+.folha-print{display:none}
+@media print{
+  body.print-folha .wrap>*:not(.folha-print){display:none!important}
+  body.print-folha .folha-print{display:block!important;font:12pt/1.45 system-ui,sans-serif}
+  .folha-print h2{font-size:16pt;margin:0 0 .6rem}
+  .folha-print table{width:100%;border-collapse:collapse;margin:.6rem 0}
+  .folha-print th,.folha-print td{border:1px solid #333;padding:.4rem .5rem;text-align:left;font-size:10.5pt}
+  .folha-print .aviso{border:2px solid #333;padding:.6rem;margin:.8rem 0}
+  .folha-print .rodape{margin-top:1rem;font-size:9.5pt;color:#333}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Terra Sem Porteira · segunda porta</p>
+    <h1>Falta isso.</h1>
+    <p>A primeira porta mostra a situação. Esta segunda porta organiza o documento, confere item a item e só depois registra a decisão.</p>
+    <div class="badges" aria-label="Características desta demonstração">
+      <span class="badge">Caso anonimizado</span>
+      <span class="badge">Funciona offline</span>
+      <span class="badge">Sem senha ou gov.br</span>
+      <span class="badge">Nada é enviado</span>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="card" aria-labelledby="caso-title">
+      <h2 id="caso-title">Caso de demonstração</h2>
+      <div class="notice">
+        <strong>Não é um imóvel real nem um resultado.</strong>
+        Os números abaixo servem para testar a tela e a sessão. Num caso real, cada valor precisa trazer fonte, data da base, método e limite.
+      </div>
+      <div class="grid" aria-label="Resumo demonstrativo">
+        <div class="metric"><b>Pendente</b><span>situação declarada na base pública de demonstração</span></div>
+        <div class="metric"><b>24,60 ha</b><span>área total A demonstrativa, EPSG:31983</span></div>
+        <div class="metric"><b>4,10 ha</b><span>Reserva Legal declarada demonstrativa</span></div>
+        <div class="metric"><b>LACUNA</b><span>APP não identificada nesta base; ausência não é zero</span></div>
+      </div>
+      <p class="small"><strong>Carimbo:</strong> base pública demonstrativa · vintage não aplicável · medição demonstrativa em EPSG:31983 · documento oficial não lido · regime ainda não confirmado.</p>
+    </section>
+
+    <section class="card" aria-labelledby="regras-title">
+      <h2 id="regras-title">Regras de ouro</h2>
+      <ul class="rules">
+        <li><b>1. Ausência é lacuna.</b><br>Sem camada ou documento, a tela nomeia a falta. Nunca transforma ausência em zero.</li>
+        <li><b>2. Sobreposição é alerta.</b><br>Medir por vizinho e no total. Não afirmar bloqueio automático da análise.</li>
+        <li><b>3. Regime antes da decisão.</b><br>Sem saber o regime, a tela não pede aceite.</li>
+        <li><b>4. Conferir antes de decidir.</b><br>Cada item recebe Confere, Não confere ou Não entendi, me liga.</li>
+        <li><b>5. Saída sempre visível.</b><br>“Isso não é meu”, correção, justificativa e equipe técnica não ficam escondidos.</li>
+        <li><b>6. Manifesto fecha a sessão.</b><br>Fonte, limite, respostas, decisão e motivo ficam registrados para conferência.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="detector-title">
+      <h2 id="detector-title">1. Detector de regime</h2>
+      <p>Responda só com o que já foi provado. Se faltar prova, escolha <strong>não confirmado</strong>.</p>
+
+      <label for="mf">Faixa de módulos fiscais</label>
+      <select id="mf" name="mf">
+        <option value="desconhecida">Não confirmada</option>
+        <option value="ate4">Até 4 módulos fiscais</option>
+        <option value="4a15">Mais de 4 até 15 módulos fiscais</option>
+        <option value="acima15">Acima de 15 módulos fiscais</option>
+      </select>
+
+      <label for="item-regime">Tipo principal da pendência</label>
+      <select id="item-regime" name="item-regime">
+        <option value="desconhecido">Ainda não identificado</option>
+        <option value="art31">Cobertura, APP, uso restrito, servidão ou Reserva Legal</option>
+        <option value="documental">Documento, dominialidade, posse, identificação, perímetro ou SNCR</option>
+        <option value="sobreposicao">Sobreposição acima da tolerância aplicável</option>
+        <option value="misto">Mais de um tipo ao mesmo tempo</option>
+      </select>
+
+      <label for="documento-oficial">Documento oficial do órgão já foi lido?</label>
+      <select id="documento-oficial" name="documento-oficial">
+        <option value="nao">Não — RAT/notificação é lacuna</option>
+        <option value="sim">Sim — conteúdo disponível para a sessão</option>
+      </select>
+
+      <label for="ciencia">Data de ciência da notificação</label>
+      <select id="ciencia" name="ciencia">
+        <option value="desconhecida">Não consta — vencimento exato é lacuna</option>
+        <option value="conhecida">Conhecida e registrada na sessão</option>
+        <option value="sem-notificacao">Não há notificação localizada</option>
+      </select>
+
+      <div id="detector-result" class="detector-result" data-state="lacuna" aria-live="polite">
+        <h3>Regime em lacuna</h3>
+        <p>Sem faixa de módulos, tipo de pendência e documento oficial, esta tela <strong>não pede aceite</strong>. Primeiro reunir a prova e identificar o regime.</p>
+      </div>
+      <p class="small">Leitura de desenho pela Resolução Conjunta SEMAD/FEAM/IEF nº 3.390/2025, arts. 30–32: até 4 módulos fiscais, certos itens podem ser retificados de ofício pelo órgão, com discordância posterior do titular. Isso não deve ser chamado simplesmente de “aceite automático”. Prazo impresso de 60 dias e prazo de 120 dias registrado na resolução não são fundidos nesta tela; sem data de ciência, o vencimento exato continua lacuna.</p>
+    </section>
+
+    <section class="card" aria-labelledby="itens-title">
+      <h2 id="itens-title">2. Conferência item a item</h2>
+      <p>Valide cada item separadamente. A decisão só abre quando todos tiverem resposta.</p>
+      <div class="toggle-row" role="group" aria-label="Como ler os itens">
+        <span class="small"><strong>Como ler:</strong></span>
+        <button type="button" id="modo-simples" aria-pressed="true">Linguagem simples</button>
+        <button type="button" id="modo-tecnico" aria-pressed="false">Termo técnico</button>
+      </div>
+      <p id="progress-label"><strong>0 de 5 itens conferidos.</strong></p>
+      <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+      <p class="sr-only" id="progress-live" aria-live="polite"></p>
+
+      <article class="item" data-item="area">
+        <div class="item-head"><h3>Área total e desenho</h3><span class="tag">já reunido na demonstração</span></div>
+        <p data-simples="O desenho demonstrativo fecha com 24,60 ha. Num caso real, você precisa reconhecer o perímetro no mapa antes de confirmar." data-tecnico="Área A demonstrativa de 24,60 ha em EPSG:31983; perímetro autodeclarado, não validado pelo órgão nem prova de dominialidade.">O desenho demonstrativo fecha com 24,60 ha. Num caso real, você precisa reconhecer o perímetro no mapa antes de confirmar.</p>
+        <div class="facts">
+          <div class="fact"><b>Antes</b> desenho declarado</div>
+          <div class="fact"><b>Depois</b> desenho conferido na sessão</div>
+          <div class="fact"><b>Limite</b> mapa não prova dominialidade</div>
+        </div>
+      </article>
+
+      <article class="item" data-item="rl-app">
+        <div class="item-head"><h3>Reserva Legal e APP</h3><span class="tag gap">APP em lacuna</span></div>
+        <p data-simples="A Reserva Legal declarada demonstrativa é 4,10 ha. A APP não foi identificada na base: isso é uma falta, não é zero." data-tecnico="RL declarada demonstrativa de 4,10 ha; APP ausente no dataset demonstrativo — LACUNA nomeada, não valor nulo. Próxima prova: camada oficial e campo, se necessário.">A Reserva Legal declarada demonstrativa é 4,10 ha. A APP não foi identificada na base: isso é uma falta, não é zero.</p>
+        <div class="facts">
+          <div class="fact"><b>RL</b> 4,10 ha declarados</div>
+          <div class="fact"><b>APP</b> não identificada</div>
+          <div class="fact"><b>Próxima prova</b> camada oficial e campo, se necessário</div>
+        </div>
+      </article>
+
+      <article class="item" data-item="sobreposicao">
+        <div class="item-head"><h3>Sobreposição com vizinho</h3><span class="tag warn">alerta, não bloqueio</span></div>
+        <p data-simples="Há 1,84 ha demonstrativos em comum com o vizinho (7,5% da área A demonstrativa). Isso é um aviso para conversar e revisar, não uma trava." data-tecnico="Interseção demonstrativa medida vizinho a vizinho e no total: 1,84 ha = 7,5% da área A; tolerância conforme faixa de módulos fiscais e norma aplicável. Alerta, nunca bloqueio automático.">Há 1,84 ha demonstrativos em comum com o vizinho (7,5% da área A demonstrativa). Isso é um aviso para conversar e revisar, não uma trava.</p>
+        <div class="facts">
+          <div class="fact"><b>Total</b> 1,84 ha</div>
+          <div class="fact"><b>Base</b> 7,5% de A</div>
+          <div class="fact"><b>Limite</b> tolerância depende da faixa e da norma aplicável</div>
+        </div>
+      </article>
+
+      <article class="item" data-item="documento">
+        <div class="item-head"><h3>Documento do imóvel</h3><span class="tag warn">falta reunir</span></div>
+        <p data-simples="Se o aviso do órgão pedir, você precisa juntar o documento do imóvel com a cadeia de donos até 22/07/2008. Sem ler o aviso, isso ainda não é exigência do seu caso." data-tecnico="Cadeia dominial até 22/07/2008, expedição dentro do prazo do documento oficial; sem leitura do RAT/notificação, hipótese não vira exigência. Custo e prazo nomeados no caso real.">Se o aviso do órgão pedir, você precisa juntar o documento do imóvel com a cadeia de donos até 22/07/2008. Sem ler o aviso, isso ainda não é exigência do seu caso.</p>
+        <div class="facts">
+          <div class="fact"><b>Quem reúne</b> produtor e bancada</div>
+          <div class="fact"><b>Onde</b> cartório ou canal oficial</div>
+          <div class="fact"><b>Limite</b> custo e prazo precisam ser nomeados no caso real</div>
+        </div>
+      </article>
+
+      <article class="item" data-item="ficha-sncr">
+        <div class="item-head"><h3>Ficha e código SNCR</h3><span class="tag gap">conferir</span></div>
+        <p data-simples="Confira o código do imóvel no SNCR antes de enviar. Desde 24/12/2025 ele é exigido operacionalmente para nova inscrição e retificação; código não prova regularidade." data-tecnico="SNCR exigido operacionalmente em inscrição/retificação desde 24/12/2025, com base normativa não apresentada como pacífica; código não prova regularidade ambiental. Nunca pedir senha ou gov.br.">Confira o código do imóvel no SNCR antes de enviar. Desde 24/12/2025 ele é exigido operacionalmente para nova inscrição e retificação; código não prova regularidade.</p>
+        <div class="facts">
+          <div class="fact"><b>Não pedir</b> senha ou gov.br</div>
+          <div class="fact"><b>Conferir</b> código e identificação</div>
+          <div class="fact"><b>Limite</b> código não prova regularidade ambiental</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="decisao-title">
+      <h2 id="decisao-title">3. Decisão</h2>
+      <p id="decision-help">Complete a conferência dos cinco itens para abrir as saídas. Nenhuma decisão transmite dado ao SICAR.</p>
+      <div class="decisions" role="group" aria-describedby="decision-help">
+        <button type="button" class="decision" data-decision="aceitar-tudo" disabled>Aceitar tudo que conferiu</button>
+        <button type="button" class="decision" data-decision="aceitar-parte" disabled>Aceitar só uma parte</button>
+        <button type="button" class="decision" data-decision="corrigir" disabled>Corrigir desenho ou ficha</button>
+        <button type="button" class="decision" data-decision="justificar" disabled>Manter e justificar com documento</button>
+        <button type="button" class="decision" data-decision="equipe-tecnica" disabled>Chamar equipe técnica</button>
+        <button type="button" class="decision danger" data-decision="nao-e-meu" disabled>Isso não é meu</button>
+      </div>
+      <label for="motivo">Motivo ou observação da decisão</label>
+      <textarea id="motivo" rows="3" placeholder="Escreva em linguagem simples. Não coloque senha, CPF ou documento pessoal nesta demonstração."></textarea>
+    </section>
+
+    <section class="card" aria-labelledby="manifesto-title">
+      <h2 id="manifesto-title">4. Manifesto da sessão</h2>
+      <p>O manifesto registra o que foi mostrado, o que faltou, como cada item foi validado e qual saída foi escolhida. Ele fica neste aparelho até você baixar, copiar ou imprimir.</p>
+      <pre id="manifesto" tabindex="0" aria-label="Manifesto da sessão em formato JSON"></pre>
+      <div class="actions">
+        <button type="button" class="primary" id="download">Baixar manifesto JSON</button>
+        <button type="button" id="copy">Copiar manifesto</button>
+        <button type="button" class="primary" id="folha-btn">Imprimir folha de conferência</button>
+        <button type="button" id="print">Imprimir página</button>
+        <button type="button" class="danger" id="clear">Apagar sessão da tela</button>
+      </div>
+      <p id="action-status" class="small" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="privacidade-title">
+      <h2 id="privacidade-title">Privacidade e limite</h2>
+      <ul>
+        <li>Esta página não carrega fontes, scripts, imagens ou rastreadores externos.</li>
+        <li>Não pede CPF, senha, código gov.br nem documento pessoal.</li>
+        <li>As respostas ficam só na memória da aba; fechar ou apagar a sessão remove o estado da tela.</li>
+        <li>Conteúdo particular de RAT/notificação só entra num caso real com vínculo e consentimento do titular.</li>
+        <li>Esta tela organiza prova e decisão. Quem analisa e decide o CAR é o órgão competente; crédito é decisão da instituição financeira.</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="folha-print" id="folha-print" aria-hidden="true"></section>
+
+  <footer>
+    Terra Sem Porteira — demonstração anonimizada da segunda porta “Falta isso”, preparada em 29/12/2026. Protótipo funcional/MVP; não é produto final, integração oficial SICAR/MIR nem transmissão de retificação.
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const startedAt = new Date();
+  const sessionId = "sessao-demo-" + startedAt.toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
+  const answers = {};
+  let decision = null;
+  let decisionAt = null;
+  let modoLeitura = "simples";
+
+  const itemLabels = {
+    "area": "Área total e desenho",
+    "rl-app": "Reserva Legal e APP",
+    "sobreposicao": "Sobreposição com vizinho",
+    "documento": "Documento do imóvel",
+    "ficha-sncr": "Ficha e código SNCR"
+  };
+  const answerLabels = {
+    "confere": "Confere",
+    "nao-confere": "Não confere",
+    "nao-entendi": "Não entendi, me liga"
+  };
+  const decisionLabels = {
+    "aceitar-tudo": "Aceitar tudo que conferiu",
+    "aceitar-parte": "Aceitar só uma parte",
+    "corrigir": "Corrigir desenho ou ficha",
+    "justificar": "Manter e justificar com documento",
+    "equipe-tecnica": "Chamar equipe técnica",
+    "nao-e-meu": "Isso não é meu"
+  };
+
+  const mf = document.querySelector("#mf");
+  const itemRegime = document.querySelector("#item-regime");
+  const officialDoc = document.querySelector("#documento-oficial");
+  const science = document.querySelector("#ciencia");
+  const detector = document.querySelector("#detector-result");
+  const motivo = document.querySelector("#motivo");
+  const manifestoEl = document.querySelector("#manifesto");
+  const statusEl = document.querySelector("#action-status");
+
+  function detectorState() {
+    if (officialDoc.value !== "sim" || mf.value === "desconhecida" || itemRegime.value === "desconhecido") {
+      return {
+        state: "lacuna",
+        title: "Regime em lacuna",
+        text: "Sem faixa de módulos, tipo de pendência e documento oficial, esta tela não pede aceite. Primeiro reunir a prova e identificar o regime."
+      };
+    }
+    if (itemRegime.value === "documental" || itemRegime.value === "sobreposicao" || itemRegime.value === "misto") {
+      return {
+        state: "documental",
+        title: "Jornada documental ou de esclarecimento",
+        text: "Documento, dominialidade, posse, identificação, perímetro, SNCR e sobreposição acima da tolerância ficam fora da retificação de ofício do art. 31. Reunir documento, conferir item a item e só depois decidir."
+      };
+    }
+    if (mf.value === "ate4" && itemRegime.value === "art31") {
+      return {
+        state: "oficio",
+        title: "Possível retificação de ofício — conferir depois",
+        text: "Até 4 módulos fiscais, cobertura, APP, uso restrito, servidão e RL podem ser retificados de ofício pelo órgão. O titular confere item a item e pode manifestar discordância e pedir restauração. Não chamar simplesmente de aceite automático."
+      };
+    }
+    return {
+      state: "documental",
+      title: "Manifestação do titular ou representante",
+      text: "Fora da hipótese de retificação de ofício até 4 módulos fiscais, a jornada pede manifestação do titular ou representante, documento quando exigido e conferência item a item antes da decisão."
+    };
+  }
+
+  function renderDetector() {
+    const result = detectorState();
+    detector.dataset.state = result.state;
+    detector.innerHTML = "<h3></h3><p></p>";
+    detector.querySelector("h3").textContent = result.title;
+    detector.querySelector("p").textContent = result.text;
+    renderManifesto();
+  }
+
+  function buildAnswerButtons() {
+    document.querySelectorAll(".item").forEach((item) => {
+      const key = item.dataset.item;
+      const group = document.createElement("div");
+      group.className = "answer-group";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "Validar item: " + itemLabels[key]);
+
+      Object.entries(answerLabels).forEach(([value, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.answer = value;
+        button.setAttribute("aria-pressed", "false");
+        if (value === "nao-confere") button.className = "danger";
+        if (value === "nao-entendi") button.className = "help";
+        button.addEventListener("click", () => {
+          answers[key] = value;
+          item.dataset.answer = value;
+          group.querySelectorAll("button").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.dataset.answer === value));
+          });
+          updateProgress();
+          renderManifesto();
+        });
+        group.appendChild(button);
+      });
+      item.appendChild(group);
+    });
+  }
+
+  function updateProgress() {
+    const total = Object.keys(itemLabels).length;
+    const done = Object.keys(answers).length;
+    document.querySelector("#progress-label").innerHTML = "<strong>" + done + " de " + total + " itens conferidos.</strong>";
+    document.querySelector("#progress-bar").style.width = (done / total * 100) + "%";
+    document.querySelector("#progress-live").textContent = done + " de " + total + " itens conferidos.";
+    const complete = done === total;
+    document.querySelectorAll(".decision").forEach((button) => { button.disabled = !complete; });
+    document.querySelector("#decision-help").textContent = complete
+      ? "Conferência completa. Escolha uma saída e registre o motivo. Nenhuma decisão transmite dado ao SICAR."
+      : "Complete a conferência dos cinco itens para abrir as saídas. Nenhuma decisão transmite dado ao SICAR.";
+  }
+
+  function manifesto() {
+    const regime = detectorState();
+    return {
+      tipo: "manifesto-sessao-falta-isso",
+      versao: "0.1.0-demonstracao",
+      sessao: sessionId,
+      inicio: startedAt.toISOString(),
+      atualizado_em: new Date().toISOString(),
+      caso: {
+        natureza: "demonstracao anonimizada",
+        imovel_real: false,
+        resultado: false,
+        situacao_demonstrativa: "Pendente",
+        area_A_ha_demonstrativa: 24.60,
+        rl_declarada_ha_demonstrativa: 4.10,
+        app: "LACUNA — não identificada na base demonstrativa; ausência não é zero",
+        sobreposicao_demonstrativa: {
+          total_ha: 1.84,
+          percentual_area_A: 7.5,
+          leitura: "alerta para revisão/esclarecimento, nunca bloqueio automático"
+        },
+        crs: "EPSG:31983",
+        fonte: "base pública demonstrativa",
+        vintage: "não aplicável à demonstração",
+        documento_oficial_lido: officialDoc.value === "sim",
+        limite: "números demonstrativos; caso real exige fonte, data, método, documento e consentimento"
+      },
+      detector_regime: {
+        faixa_modulos_fiscais: mf.value,
+        tipo_pendencia: itemRegime.value,
+        documento_oficial: officialDoc.value,
+        data_ciencia: science.value,
+        estado: regime.state,
+        titulo: regime.title,
+        leitura: regime.text,
+        prazo: "60 dias impressos e 120 dias na Resolução 3.390/2025 não fundidos; sem ciência, vencimento exato é LACUNA"
+      },
+      conferencia_item_a_item: Object.keys(itemLabels).map((key) => ({
+        item: key,
+        rotulo: itemLabels[key],
+        resposta: answers[key] || null,
+        resposta_rotulo: answers[key] ? answerLabels[answers[key]] : "aguardando conferência"
+      })),
+      decisao: decision ? { codigo: decision, rotulo: decisionLabels[decision] } : null,
+      medicao: medicao(),
+      motivo: motivo.value.trim() || null,
+      privacidade: {
+        coleta_externa: false,
+        rastreadores: false,
+        senha_govbr: false,
+        armazenamento: "memória da aba até baixar, copiar, imprimir, apagar ou fechar"
+      },
+      limites: [
+        "Não transmite retificação ao SICAR.",
+        "Não promete autorização, regularização, crédito, preço ou prazo.",
+        "Sobreposição é alerta, não bloqueio automático.",
+        "Ausência de dado é LACUNA, nunca zero.",
+        "Órgão competente decide a análise do CAR."
+      ]
+    };
+  }
+
+
+  // Medição da sessão (M9): transforma "falta" em coletável.
+  // Unidade: uma sessão, um imóvel, um produtor. "Gargalo" é sinal
+  // para investigar, não diagnóstico nem resultado.
+  function medicao() {
+    const resp = Object.values(answers);
+    const naoEntendi = resp.filter((v) => v === "nao-entendi").length;
+    const docLido = officialDoc.value === "sim";
+    return {
+      duracao_sessao_s: Math.max(0, Math.round((Date.now() - startedAt.getTime()) / 1000)),
+      itens_conferidos: resp.length,
+      n_nao_entendi: naoEntendi,
+      n_nao_confere: resp.filter((v) => v === "nao-confere").length,
+      regime: detectorState().state,
+      documento_oficial_lido: docLido,
+      decisao_em_s: decisionAt ? Math.max(0, Math.round((decisionAt.getTime() - startedAt.getTime()) / 1000)) : null,
+      gargalo_sinal: naoEntendi > 0 ? "linguagem" : (!docLido ? "documento" : null),
+      modo_leitura: modoLeitura,
+      unidade: "uma sessão, um imóvel, um produtor"
+    };
+  }
+
+  // Folha de conferência de uma página, montada com textContent
+  // (motivo e respostas nunca entram como HTML).
+  function montarFolha() {
+    const m = manifesto();
+    const folha = document.querySelector("#folha-print");
+    folha.textContent = "";
+    const add = (tag, text, cls) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      el.textContent = text;
+      folha.appendChild(el);
+      return el;
+    };
+    add("h2", "Folha de conferência — Terra Sem Porteira");
+    add("div",
+      "Sessão: " + m.sessao + " · Início: " + m.inicio +
+      " · Natureza: " + m.caso.natureza + " · Vintage: " + m.caso.vintage +
+      ". Esta folha organiza prova e decisão. Quem analisa o CAR é o órgão competente.",
+      "aviso");
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const hrow = document.createElement("tr");
+    ["Item conferido", "Resposta do titular"].forEach((t) => {
+      const th = document.createElement("th"); th.textContent = t; hrow.appendChild(th);
+    });
+    thead.appendChild(hrow); table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    m.conferencia_item_a_item.forEach((x) => {
+      const tr = document.createElement("tr");
+      [x.rotulo, x.resposta_rotulo].forEach((t) => {
+        const td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); folha.appendChild(table);
+    add("p", "Decisão registrada: " + (m.decisao ? m.decisao.rotulo : "nenhuma"));
+    add("p", "Motivo: " + (m.motivo || "não informado"));
+    add("p", "Regime: " + m.detector_regime.titulo);
+    add("p", "Itens conferidos: " + m.medicao.itens_conferidos + " de 5 · duração da sessão até aqui: " + m.medicao.duracao_sessao_s + " s");
+    add("div",
+      "Manifesto JSON completo em " + m.sessao + "-manifesto.json. " +
+      "Ausência de dado é LACUNA, nunca zero. Sobreposição é alerta, nunca bloqueio automático. " +
+      "Documento particular só com consentimento do titular.",
+      "rodape");
+  }
+
+  function renderManifesto() {
+    manifestoEl.textContent = JSON.stringify(manifesto(), null, 2);
+  }
+
+  [mf, itemRegime, officialDoc, science].forEach((el) => el.addEventListener("change", renderDetector));
+  motivo.addEventListener("input", renderManifesto);
+
+  document.querySelectorAll(".decision").forEach((button) => {
+    button.addEventListener("click", () => {
+      decision = button.dataset.decision;
+      decisionAt = new Date();
+      document.querySelectorAll(".decision").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+      statusEl.textContent = "Decisão registrada na sessão: " + decisionLabels[decision] + ". Nada foi enviado.";
+      renderManifesto();
+    });
+  });
+
+  document.querySelector("#download").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(manifesto(), null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = sessionId + "-manifesto.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    statusEl.textContent = "Manifesto JSON baixado neste aparelho.";
+  });
+
+  document.querySelector("#copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(manifesto(), null, 2));
+      statusEl.textContent = "Manifesto copiado.";
+    } catch {
+      statusEl.textContent = "Não foi possível copiar automaticamente. Selecione o manifesto e copie manualmente.";
+      manifestoEl.focus();
+    }
+  });
+
+  document.querySelector("#print").addEventListener("click", () => window.print());
+
+  document.querySelector("#clear").addEventListener("click", () => {
+    Object.keys(answers).forEach((key) => delete answers[key]);
+    decision = null;
+    decisionAt = null;
+    motivo.value = "";
+    mf.value = "desconhecida";
+    itemRegime.value = "desconhecido";
+    officialDoc.value = "nao";
+    science.value = "desconhecida";
+    document.querySelectorAll(".item").forEach((item) => {
+      delete item.dataset.answer;
+      item.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    });
+    document.querySelectorAll(".decision").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    updateProgress();
+    renderDetector();
+    aplicarModo("simples");
+    renderManifesto();
+    statusEl.textContent = "Sessão apagada da tela. Nenhum dado foi enviado.";
+  });
+
+
+  function aplicarModo(modo) {
+    modoLeitura = modo;
+    document.querySelectorAll(".item > p[data-simples]").forEach((p) => {
+      p.textContent = modo === "simples" ? p.dataset.simples : p.dataset.tecnico;
+    });
+    document.querySelector("#modo-simples").setAttribute("aria-pressed", String(modo === "simples"));
+    document.querySelector("#modo-tecnico").setAttribute("aria-pressed", String(modo === "tecnico"));
+  }
+  document.querySelector("#modo-simples").addEventListener("click", () => aplicarModo("simples"));
+  document.querySelector("#modo-tecnico").addEventListener("click", () => aplicarModo("tecnico"));
+
+  document.querySelector("#folha-btn").addEventListener("click", () => {
+    montarFolha();
+    document.body.classList.add("print-folha");
+    window.print();
+  });
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-folha"));
+
+  buildAnswerButtons();
+  updateProgress();
+  renderDetector();
+})();
+</script>
+</body>
+</html>

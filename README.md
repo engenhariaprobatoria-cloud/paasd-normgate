@@ -4,6 +4,13 @@ Sistema de decisão normativa para o QGIS: normas municipais estruturadas como d
 
 O NormGate carrega um **pacote normativo** (normpack) — a legislação local estruturada por artigo, com regras executáveis e a evidência legal colada em cada regra — e executa as verificações sobre as camadas do projeto, devolvendo um relatório em que cada resultado cita o artigo que o fundamenta.
 
+## Status (30/12/2026)
+
+- **NormGate v0.2.6** (Santo Antônio do Amparo + Perdões, seletor de município): enviado ao repositório oficial de plugins do QGIS em 24/12/2026, checagens automáticas 4/5, aguardando aprovador — ainda não é versão pública no plugins.qgis.org.
+- **CONAMA 521/2026** (nascente/olho d'água, APP de 50 m): regra nacional conferida no texto oficial do DOU em 25/12/2026, status VERIFICADO — ver [`notas/conama-521-2026.md`](notas/conama-521-2026.md). Ainda não incorporada ao plugin enquanto a v0.2.6 aguarda aprovação.
+- **Falta isso** (segunda porta do Terra Sem Porteira): tela offline de conferência item a item da pendência do CAR + tradutor car2geom → tela (v0.2.2, autoteste 9/9), com caso de demonstração sintético — ver [`falta-isso/`](falta-isso/). Protótipo/MVP; não é integração oficial SICAR/MIR nem transmissão de retificação.
+- Ecossistema: [`car2geom/`](car2geom/) (medição auditável, MIT), [`paasd-mcp/`](paasd-mcp/) (ferramentas via MCP), [`raiox-panel/`](raiox-panel/).
+
 ## Princípios
 
 - **Norma como dado**: atender um município novo é estruturar a lei dele uma vez; o motor não muda.

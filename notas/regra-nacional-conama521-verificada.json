@@ -1,0 +1,34 @@
+{
+ "fonte_nova": {
+  "id": "CONAMA521",
+  "nome": "Resolução CONAMA nº 521, de 22/12/2026 — altera a Resolução CONAMA nº 303/2002; DOU Seção 1, edição extra C (242-C), 24/12/2026, p. 19; vigência na publicação (art. 2º). Texto oficial integral lido em 25/12/2026 em in.gov.br (resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051)."
+ },
+ "regra": {
+  "id": "APP-NASCENTE-OLHO-DAGUA-50M",
+  "ambito": "nacional",
+  "status": "VERIFICADO",
+  "tema": "APP de nascente e olho d'água — raio/faixa mínima de 50 m, pontual × difuso",
+  "artigo": "CONAMA 303/2002, art. 2º, II e II-A e parágrafo único, e art. 3º, II, II-A e § 2º, com redação da CONAMA 521/2026; art. 3º-A (CAR). Código Florestal, art. 4º, IV, como base legal.",
+  "fonte": "CONAMA521",
+  "tipo": "app_nascente_olho_dagua",
+  "evidencia": "Texto oficial DOU 24/12/2026: nascente = afloramento natural do lençol freático, perene ou intermitente, que dá início a curso d'água; olho d'água = idem, que não dá início; excluídos escoamentos superficiais decorrentes unicamente de precipitações. APP nascente: raio mínimo de 50 m do ponto de surgência. APP olho d'água pontual: raio mínimo de 50 m do ponto de surgência; difuso: faixa marginal mínima de 50 m dos limites externos da área de surgência em estação chuvosa. Critérios técnicos do órgão competente não podem reduzir a proteção (§ 2º). Art. 3º-A: continuidade da análise do CAR/regularização, inclusive automatizada/dinamizada; sem revisão geral dos validados antes da vigência, ressalvada revisão pontual com evidências de não atendimento, a regulamentar.",
+  "parametros": {
+   "raio_minimo_m": 50,
+   "faixa_difuso_minima_m": 50,
+   "entrada_exigida": [
+    "geometria do afloramento (ponto ou polígono)",
+    "classificação nascente × olho d'água",
+    "classificação pontual × difuso (olho d'água)",
+    "perene × intermitente",
+    "data e estação da delimitação"
+   ],
+   "pontual": "buffer de 50 m a partir do ponto de surgência",
+   "difuso": "buffer de 50 m a partir dos limites externos do polígono da área de surgência delimitado na estação chuvosa",
+   "sem_poligono_difuso": "LACUNA — nunca buffer de ponto inventado, nunca zero",
+   "poligono_so_estiagem": "PARCIAL — subestima a área; redelimitar na estação chuvosa",
+   "escoamento_chuva": "excluído — não é nascente nem olho d'água (art. 2º, parágrafo único)",
+   "foto_campo_area_brejosa": "evidência de encharcamento na data; não prova afloramento de lençol nem borda chuvosa — PARCIAL até delimitação"
+  },
+  "nota": "Piso nacional de medição em todo normpack. Critérios técnicos MG de identificação/delimitação não localizados em 25/12/2026: lacuna declarada, delimitação de campo nomeada. Área rural consolidada (Código Florestal art. 61-A, 15 m) não tratada pela 521: não extrapolar. Conjuntos de morros (art. 3º, § 1º) fora desta regra."
+ }
+}
